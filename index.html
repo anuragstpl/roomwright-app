@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no" />
+    <meta name="color-scheme" content="light" />
+    <title>Roomwright</title>
+    <script type="module" src="/src/main.ts" defer></script>
+  </head>
+  <body>
+    <div id="app">
+      <!-- PLANS ------------------------------------------------------------------- -->
+      <section id="scr-projects" class="screen" aria-label="Your plans">
+        <header class="top">
+          <div class="brand">
+            <svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><rect x="1" y="1" width="26" height="26" rx="7" fill="#2f5bea"/><path d="M7 7h14v14H7z" fill="none" stroke="#fff" stroke-width="2.4" stroke-linejoin="round"/><path d="M14 7v7h7" fill="none" stroke="#fff" stroke-width="2.4" stroke-linejoin="round"/></svg>
+            <span>Roomwright</span>
+          </div>
+          <button id="btn-new" class="pill-btn"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>New plan</button>
+        </header>
+        <div class="scroll">
+          <div id="proj-list"></div>
+        </div>
+      </section>
+
+      <!-- EDITOR ------------------------------------------------------------------ -->
+      <section id="scr-editor" class="screen" aria-label="Plan editor" hidden>
+        <header class="ed-top">
+          <button id="ed-back" class="icon-btn" aria-label="Back to your plans"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+          <button id="ed-title" class="ed-title"><b id="ed-name"></b><small id="ed-sub"></small></button>
+          <button id="ed-undo" class="icon-btn sm" aria-label="Undo"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg></button>
+          <button id="ed-redo" class="icon-btn sm" aria-label="Redo"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 14l5-5-5-5"/><path d="M20 9H10a6 6 0 0 0 0 12h3"/></svg></button>
+          <button id="ed-3d" class="dark-btn"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg>3D</button>
+          <button id="ed-more" class="icon-btn sm" aria-label="Plan options"><svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="5" r="1.9"/><circle cx="12" cy="12" r="1.9"/><circle cx="12" cy="19" r="1.9"/></svg></button>
+        </header>
+        <div id="stage" class="stage">
+          <svg id="plan-svg" role="img" aria-label="Floor plan"></svg>
+          <div class="stage-chips">
+            <span id="scale-chip" class="chip-mono"></span>
+            <button id="snap-chip" class="chip-btn" aria-pressed="true"><span class="dot"></span>Snap</button>
+          </div>
+          <div class="zoom">
+            <button id="zoom-in" aria-label="Zoom in">+</button>
+            <button id="zoom-out" aria-label="Zoom out">−</button>
+            <button id="zoom-fit" aria-label="Fit the plan on screen"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+          </div>
+        </div>
+        <div id="sel-card" class="sel-card"></div>
+        <nav class="tools" aria-label="Tools">
+          <button class="tool" id="tool-select" data-tool="select" aria-pressed="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M5 3l14 8-6 1.5L10 19z"/></svg>Select</button>
+          <button class="tool" id="tool-rooms" data-tool="rooms"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square" aria-hidden="true"><path d="M4 20V4h16v16z"/><path d="M12 4v9h8"/></svg>Rooms</button>
+          <button class="tool" id="tool-doors" data-tool="doors"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 20h16"/><path d="M6 20V6M6 6a14 14 0 0 1 14 14"/></svg>Doors</button>
+          <button class="tool" id="tool-furniture" data-tool="furniture"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="9" width="18" height="9" rx="2"/><path d="M6 9V7a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v2M5 18v2M19 18v2"/></svg>Furniture</button>
+          <button class="tool" id="tool-measure" data-tool="measure"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 17L17 3l4 4L7 21z"/><path d="M7 13l2 2M10 10l2 2M13 7l2 2"/></svg>Measure</button>
+        </nav>
+      </section>
+
+      <!-- FURNITURE --------------------------------------------------------------- -->
+      <section id="scr-library" class="screen" aria-label="Add furniture" hidden>
+        <header class="top">
+          <div class="row-left">
+            <button id="lib-back" class="icon-btn" aria-label="Back to the plan"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+            <h1>Add furniture</h1>
+          </div>
+          <span class="free-chip">All free</span>
+        </header>
+        <div class="lib-search"><label for="lib-search" class="search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="lib-search" type="search" placeholder="Search: sofa, bed, desk…" autocomplete="off" /></label></div>
+        <div id="lib-cats" class="cats" role="tablist" aria-label="Rooms"></div>
+        <div class="scroll">
+          <div id="lib-head" class="lib-head"></div>
+          <div id="lib-grid" class="lib-grid"></div>
+          <button id="lib-fit" class="fit-card"><span class="fit-ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 12h18M3 12l3-3M3 12l3 3M21 12l-3-3M21 12l-3 3"/></svg></span><span><b>Will it fit?</b><small>Type a shop's size and see it on your plan before you buy</small></span></button>
+        </div>
+      </section>
+
+      <!-- 3D ---------------------------------------------------------------------- -->
+      <section id="scr-3d" class="screen" aria-label="3D view" hidden>
+        <header class="top">
+          <div class="row-left">
+            <button id="v3-back" class="icon-btn" aria-label="Back to the plan"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+            <h1 id="v3-title">In 3D</h1>
+          </div>
+          <div class="seg">
+            <button id="v3-left" aria-label="Turn left"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.3-5.7"/><path d="M4 4v5h5"/></svg></button>
+            <button id="v3-right" aria-label="Turn right"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.7"/><path d="M20 4v5h-5"/></svg></button>
+          </div>
+        </header>
+        <div class="scroll">
+          <div id="v3-view" class="v3-view"></div>
+          <div id="v3-rooms" class="cats v3-rooms" role="tablist" aria-label="Room to show"></div>
+          <div class="v3-sec"><span class="lbl" id="v3-floor-lbl">Floor</span><div id="v3-floors" class="swatches4" role="radiogroup" aria-labelledby="v3-floor-lbl"></div></div>
+          <div class="v3-sec walls-row"><span class="lbl">Walls</span><div id="v3-walls" class="wall-dots" role="radiogroup" aria-label="Wall colour"></div></div>
+          <div class="export-card">
+            <div class="ex-head"><b>Export</b><small>No watermark</small></div>
+            <div class="ex-grid">
+              <button id="x-pdf" class="ex-btn"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4M9 13h7M9 17h5"/></svg><b>PDF to scale</b><small>A4</small></button>
+              <button id="x-image" class="ex-btn"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-8 8"/></svg><b>Image</b><small>plan or 3D</small></button>
+              <button id="x-csv" class="ex-btn"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg><b>Room sizes</b><small id="x-csv-unit">list in m²</small></button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div id="scrim" class="scrim" hidden></div>
+      <div id="sheet" class="sheet" role="dialog" aria-modal="true" hidden></div>
+      <div id="toast" class="toast" role="status" hidden></div>
+    </div>
+  </body>
+</html>
