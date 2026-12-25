@@ -720,6 +720,8 @@ input {
 
 .swatch i {
   height: 30px;
+  width: 100%;
+  align-self: stretch;
   border-radius: 9px;
   display: block;
 }
